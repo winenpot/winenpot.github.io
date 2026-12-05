@@ -1,2 +1,2 @@
-# The "loves" chips on /about.
+# The linked topics on /about. Use the same names as essay tags (case is ignored).
 items: [geometry, probability, graph theory, philosophy of mind, cognitive science, Rust, Persian poetry, clean systems]

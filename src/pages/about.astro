@@ -5,14 +5,14 @@ import Card from '../components/Card.astro';
 import PhotoFrame from '../components/PhotoFrame.astro';
 import { SITE } from '../config/site';
 import { getProfile, certLine } from '../lib/content';
+import { projectD24Faces } from '../lib/d24';
 // Everything on this page comes from src/content/profile/.
 const about = await getProfile('about');
-const education = await getProfile('education');
 const certificates = await getProfile('certificates');
 const skills = await getProfile('skills');
 const interests = await getProfile('interests');
 const { Content: Story } = await render(about);
-const courses = education.data.items.flatMap((e) => e.courses);
+const facets = projectD24Faces();
 ---
 <Base title="About" description={`About ${SITE.name} — applied mathematician, ML engineer, lover of geometry and philosophy.`}>
   <header class="page-head">
@@ -21,23 +21,34 @@ const courses = education.data.items.flatMap((e) => e.courses);
     <p>{about.data.lede}</p>
   </header>
   <div class="bento">
-    <Card tone="periwinkle" span="m3 l4" rows={2} class="about-photo"><PhotoFrame photo={SITE.aboutPhoto} /></Card>
+    <Card tone="periwinkle" span="m3 l4" class="about-photo"><PhotoFrame photo={SITE.aboutPhoto} /></Card>
     <Card tone="lavender" span="m3 l8" label="the short version" class="story">
       <div class="prose"><Story /></div>
     </Card>
-    {courses.length > 0 && (
-      <Card tone="starlight" span="m3 l4" label="favourite courses, by grade" class="courses">
-        <ul class="grades" role="list">
-          {courses.map((c) => <li><span>{c.name}</span><b>{c.grade}</b></li>)}
+    {interests.data.items.length > 0 && (
+      <Card tone="starlight" span="m6 l12" label="threads I return to" class="topics" data-topic-card="">
+        <button type="button" class="topics__die" data-topic-die aria-label="Roll a 24-sided die to rearrange the topics" hidden>
+          <span class="die__body" data-die-body aria-hidden="true">
+            <svg viewBox="0 0 100 100" focusable="false">
+              <g>
+                {facets.map(({ path, shade }) => <path d={path} class={`die__facet die__facet--${shade}`} data-die-facet data-shade={shade} />)}
+                <text data-die-face x="50" y="49">24</text>
+              </g>
+            </svg>
+          </span>
+        </button>
+        <span class="sr-only" role="status" aria-live="polite" data-die-status></span>
+        <p class="topics__intro">A few things I keep coming back to.</p>
+        <ul class="topics__field" role="list" data-topic-field>
+          {interests.data.items.map((topic) => (
+            <li><a href={`/writing/?tag=${encodeURIComponent(topic.toLowerCase())}`} aria-label={`Writing tagged ${topic}`}>
+              <span class="topics__hash" aria-hidden="true">#</span><span>{topic}</span>
+            </a></li>
+          ))}
         </ul>
+        {about.data.values && <p class="muted topics__values">{about.data.values}</p>}
       </Card>
     )}
-    <Card tone="mauve" span="m3 l4" label="loves" class="loves">
-      <ul class="chips" role="list">
-        {interests.data.items.map((x) => <li class="chip">{x}</li>)}
-      </ul>
-      {about.data.values && <p class="muted">{about.data.values}</p>}
-    </Card>
     {certificates.data.items.length > 0 && (
       <Card tone="cobalt" span="m6 l8" label="certificates" class="certs">
         <ul class="certs__list">{certificates.data.items.map((c) => <li>{certLine(c)}</li>)}</ul>
@@ -58,12 +69,65 @@ const courses = education.data.items.flatMap((e) => e.courses);
   </div>
 </Base>
 
+<script>
+  import { mountTopicDie } from '../scripts/topic-die';
+  document.querySelectorAll<HTMLElement>('[data-topic-card]').forEach(mountTopicDie);
+</script>
+
 <style>
   .about-photo { padding: var(--s1); min-height: 460px; max-height: 560px; }
   .about-photo :global(.arch img) { object-position: 65% center; }
-  .grades { list-style: none; padding: 0; display: grid; gap: 8px; }
-  .grades li { display: flex; justify-content: space-between; gap: var(--s1); border-bottom: 1px dashed var(--line); padding-bottom: 6px; font-size: 0.95rem; }
-  .grades b { font-family: var(--font-mono); font-weight: 500; color: var(--starlight); }
+  .topics { position: relative; gap: var(--s1); align-items: flex-start; }
+  .topics__intro { color: var(--ink-soft); max-width: calc(100% - 86px); }
+  .topics__field {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start;
+    align-content: flex-start; flex-shrink: 0;
+    gap: 28px 16px; width: 100%; padding: var(--s2) 0 var(--s1); min-height: 220px;
+  }
+  .topics__field li {
+    min-width: 0; max-width: 100%; margin-inline-start: min(var(--shift, 0px), 12px);
+    transform: translateY(clamp(-10px, var(--rise, 0px), 10px)) rotate(var(--tilt, 0deg));
+  }
+  .topics__field li:first-child { margin-inline-start: 0; }
+  .topics__field a {
+    display: inline-flex; align-items: center; min-height: 48px; max-width: 100%;
+    padding: 6px 10px; border: 1px solid transparent; border-radius: 999px;
+    color: var(--pearl); text-decoration: none; line-height: 1.15; overflow-wrap: anywhere;
+  }
+  .topics__field li[data-kind='word'] a { font-family: var(--font-display); font-size: clamp(1.25rem, var(--size, 1.5rem), 1.95rem); }
+  .topics__field li[data-kind='tag'] a { font-family: var(--font-body); font-size: clamp(1rem, var(--size, 1.1rem), 1.25rem); border-color: var(--line-strong); background: color-mix(in oklab, var(--night-3) 50%, transparent); }
+  .topics__field li[data-tone='1'] a { color: var(--periwinkle); }
+  .topics__field li[data-tone='2'] a { color: var(--starlight); }
+  .topics__field a:hover { color: var(--starlight); background: color-mix(in oklab, var(--starlight) 12%, transparent); }
+  .topics__hash { font-family: var(--font-mono); font-size: 0.7em; color: var(--mauve); margin-right: 2px; }
+  .topics__values { font-size: 0.92rem; max-width: 50ch; }
+  .topics__die {
+    position: absolute; top: var(--s1); right: var(--s2); z-index: 1;
+    display: grid; place-items: center; width: 80px; height: 80px;
+    border: 0; padding: 0; background: transparent; color: var(--starlight);
+    cursor: pointer; isolation: isolate;
+  }
+  .topics__die::after {
+    content: ''; position: absolute; bottom: 3px; left: 50%; z-index: -1;
+    width: 52px; height: 9px; border-radius: 50%; pointer-events: none;
+    transform: translateX(-50%); background: var(--night-0); filter: blur(3px);
+  }
+  .die__body { display: block; width: 80px; height: 80px; transform-origin: center; filter: drop-shadow(0 5px 4px color-mix(in oklab, var(--night-0) 80%, transparent)); }
+  .die__body svg { width: 100%; height: 100%; }
+  .die__facet { stroke: color-mix(in oklab, var(--night-0) 65%, var(--lavender)); stroke-width: 0.8; stroke-linejoin: round; }
+  .die__facet--0 { fill: color-mix(in oklab, var(--violet) 35%, var(--night-2)); }
+  .die__facet--1 { fill: color-mix(in oklab, var(--cobalt) 54%, var(--night-2)); }
+  .die__facet--2 { fill: color-mix(in oklab, var(--periwinkle) 57%, var(--night-3)); }
+  .die__facet--3 { fill: color-mix(in oklab, var(--periwinkle) 76%, var(--night-3)); }
+  .die__facet--4 { fill: color-mix(in oklab, var(--starlight) 40%, var(--periwinkle)); }
+  .die__facet--5 { fill: color-mix(in oklab, var(--starlight) 74%, var(--periwinkle)); }
+  .topics__die text { fill: var(--starlight); stroke: var(--night-0); stroke-width: 2; paint-order: stroke fill; font: 600 20px var(--font-display); text-anchor: middle; dominant-baseline: middle; }
+  @media (min-width: 640px) {
+    .topics { grid-column: 1 / span 4; width: 90%; }
+    .topics__field { gap: 44px 20px; }
+    .topics__field li { margin-inline-start: var(--shift, 0px); transform: translateY(var(--rise, 0px)) rotate(var(--tilt, 0deg)); }
+  }
+  @media (min-width: 1024px) { .topics { grid-column: 1 / span 10; width: 95.5%; } }
   .certs__list { columns: 2 280px; column-gap: var(--s3); padding-left: 1.1em; color: var(--ink-soft); font-size: 0.95rem; }
   .certs__list li { margin-bottom: 6px; break-inside: avoid; }
   .stack { gap: var(--s2); }

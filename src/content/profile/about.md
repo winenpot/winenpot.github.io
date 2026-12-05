@@ -6,7 +6,7 @@ values: "Values: a calm, sustainable pace. Understanding systems, not just using
 closing: Let's build something careful.
 ---
 
-I studied **Applied Mathematics at Amirkabir University of Technology** (2012–2017), where the courses that stuck were the ones about structure: theory of computation, algorithms, graphs, linear algebra, probability.
+I studied **Applied Mathematics at Amirkabir University of Technology** (2012–2017). I still find myself looking for the shape of a problem before choosing a tool.
 
 Since 2020 I've worked as a data scientist, ML engineer, technical lead and co-founder — classifying images for a marketplace, forecasting a mall's electricity, making a bank's ML services ship ten times faster, leading a team that built a RAG assistant for aircraft maintenance, and teaching social agents to call a language model only when they truly need one.
 

@@ -38,15 +38,18 @@ but keeps it on `pnpm dev`.
 | a footer quote         | new `quotes/<slug>.json` (see `quotes/README.md`)         | footer, random per page load |
 | a "Now" line           | a line in `profile/now.yaml`                              | home |
 | a certificate          | an entry in `profile/certificates.yaml`                   | /about, résumé |
-| a degree / course      | `profile/education.yaml`                                  | /about, résumé |
+| a degree               | `profile/education.yaml`                                  | résumé |
 | a skill                | `profile/skills.yaml` (`summary` = /about, `full` = résumé) | /about, résumé |
 | a book / translation   | `profile/publications.yaml`                               | résumé |
-| an interest            | `profile/interests.yaml`                                  | /about |
+| a writing topic        | `profile/interests.yaml`                                  | /about → tagged writing |
 | the About story        | the body of `profile/about.md`                            | /about |
 
 ## Front matter, by type
 
 **writing/** `title`, `description`, `date`; optional `tags`, `updated`, `draft`.
+An interest in `profile/interests.yaml` links to Writing by tag: tag the essay
+with the same topic (case is ignored) to make it appear under that link. Until
+then the topic leads to an honest empty state; no code change is needed.
 
 ```md
 ---

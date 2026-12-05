@@ -115,13 +115,12 @@ export const quotes = z.object({
 /** Home page "Now" card. */
 export const now = items(z.string());
 
-/** Degrees; `courses` feeds /about's grade list and the résumé. */
+/** Degrees shown on the résumé. */
 export const education = items(z.object({
   degree: z.string(),
   school: z.string(),
   start: year,
   end: year.optional(),
-  courses: z.array(z.object({ name: z.string(), grade: z.string() })).default([]),
 }));
 
 export const certificates = items(z.object({ name: z.string(), issuer: z.string().optional(), note: z.string().optional() }));
@@ -133,7 +132,7 @@ export const publications = items(z.object({ title: z.string(), kind: z.string()
 const skillGroup = z.object({ group: z.string(), items: z.array(z.string()) });
 export const skills = z.object({ summary: z.array(skillGroup).default([]), full: z.array(skillGroup).default([]) });
 
-/** /about's "loves" chips. */
+/** /about's curated topic index. Match names to essay tags. */
 export const interests = items(z.string());
 
 /** /about's page copy: frontmatter for the small bits, the body is "the short version". */

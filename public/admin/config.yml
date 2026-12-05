@@ -172,13 +172,6 @@ collections:
               - { name: school, label: School, widget: string }
               - { name: start, label: Start year, widget: string }
               - { name: end, label: End year, widget: string, required: false }
-              - name: courses
-                label: Courses
-                widget: list
-                required: false
-                fields:
-                  - { name: name, label: Course, widget: string }
-                  - { name: grade, label: Grade, widget: string }
 
       - name: certificates
         label: Certificates
@@ -230,7 +223,7 @@ collections:
         label: Interests
         file: src/content/profile/interests.yaml
         fields:
-          - { name: items, label: Loves, widget: list, required: false }
+          - { name: items, label: Writing topics, widget: list, required: false, hint: "Match a writing tag to connect essays (case is ignored)." }
 
       - name: about
         label: About page

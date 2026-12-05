@@ -49,6 +49,9 @@ alternative all sit dormant behind a `FOOTER_FIGURE` flag in `Shore.astro`.
 
 ## Notes
 
+- [[About topic index]]: grade-free About and résumé, linked topic threads,
+  honest Writing empty states, and a faceted 24-sided die. The note records
+  responsive checks and before/after screenshots.
 - [[Real sky]]: real constellations + Mars/Earth over the dunes, the crow
   pointer, compact lab/journal column, trimmed footer (live 2026-10-22).
   Eyepiece (3D planet) and sound are the open next steps.

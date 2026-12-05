@@ -12,7 +12,7 @@ const posts = await getWriting();
     <h1><span class="wave-underline">Writing</span></h1>
     <p>Long-form notes on machine learning, mathematics, systems and the occasional philosophical detour.</p>
   </header>
-  <TagFilter tags={topTags(posts.map((p) => p.data.tags))} target=".post" />
+  <TagFilter tags={topTags(posts.map((p) => p.data.tags))} target=".post" showEmpty />
   <div class="bento posts">
     {posts.map((p, i) => (
       <Card tone={(['lavender', 'periwinkle', 'mauve', 'violet'] as const)[i % 4]} span={i === 0 ? 'm6 l8' : 'm3 l4'} href={`/writing/${p.id}/`} class="post" data-tags={p.data.tags.join('|')}>

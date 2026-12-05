@@ -37,7 +37,6 @@ const publications = await getProfile('publications');
     {education.data.items.map((e) => (
       <section class="cv__job">
         <div class="cv__row"><h3>{e.degree} · {e.school}</h3><span class="kicker">{e.start} – {e.end ?? 'now'}</span></div>
-        {e.courses.length > 0 && <p>{e.courses.map((c) => `${c.name} (${c.grade})`).join(', ')}.</p>}
       </section>
     ))}
 
